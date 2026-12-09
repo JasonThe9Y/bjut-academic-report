@@ -97,7 +97,10 @@ description: 北京工业大学学业情况统计：登录 my.bjut.edu.cn 教务
 3. 运行：
 
 ```bash
-python3 ~/.trae-cn/skills/bjut-academic-report/scripts/build_report.py \
+# SKILL_DIR 为本技能实际安装目录，如 ~/.trae-cn/skills/bjut-academic-report
+# 或 ~/.claude/skills/bjut-academic-report，按当前 agent 实际路径替换
+SKILL_DIR="<本技能安装目录>"
+python3 "$SKILL_DIR/scripts/build_report.py" \
   --input "<输出目录>/data.json" --outdir "<输出目录>"
 ```
 
@@ -179,7 +182,7 @@ python3 ~/.trae-cn/skills/bjut-academic-report/scripts/build_report.py \
 
 ## 路由缓存（可选，加速重复运行）
 
-首次跑通后把已验证的菜单路径与 URL 写入 `~/.trae-cn/state/bjut-academic-report/routes.json`：
+首次跑通后把已验证的菜单路径与 URL 写入 `~/.cache/bjut-academic-report/routes.json`：
 
 ```json
 {

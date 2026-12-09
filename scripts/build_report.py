@@ -624,6 +624,10 @@ def build_html(data, path):
             fmt(summary.get("gpa"), 2), fmt(summary.get("recalcGpa"), 2), delta)
 
     collected = meta.get("collectedAt") or ""
+    demo_note = ""
+    if meta.get("demo"):
+        demo_note = ('<div class="note" style="margin:0 4px 16px">示例数据，仅用于演示报告效果，'
+                     '不代表真实学生成绩。</div>')
 
     body = """
 <div class="wrap">
@@ -633,6 +637,7 @@ def build_html(data, path):
     <div class="sub">%s</div>
     <div class="sub" style="margin-top:4px">统计范围：%s · 采集时间：%s</div>
   </header>
+  %s
   %s
   %s
   <h2>培养方案进度</h2>
@@ -653,6 +658,7 @@ def build_html(data, path):
 </div>
 """ % (
         esc(title), esc(who), esc(meta.get("semesters") or "全部学期"), esc(collected),
+        demo_note,
         render_kpis(data),
         '<h2>学期 GPA 趋势</h2>' + render_semesters(data),
         render_plan(data),

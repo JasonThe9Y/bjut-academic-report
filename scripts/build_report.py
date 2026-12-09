@@ -649,15 +649,15 @@ def build_html(data, path):
   %s
   %s
   %s
-  <h2>培养方案进度</h2>
+  <h2 id="plan">培养方案进度</h2>
   %s
-  <h2>还差哪些课 <small>按建议修读学期</small></h2>
+  <h2 id="gaps">还差哪些课 <small>按建议修读学期</small></h2>
   %s
-  <h2>下学期选课与退课建议</h2>
+  <h2 id="advice">下学期选课与退课建议</h2>
   %s
-  <h2>挂科与重修</h2>
+  <h2 id="failures">挂科与重修</h2>
   %s
-  <h2>课程明细 <small>按学期倒序，可展开</small></h2>
+  <h2 id="courses">课程明细 <small>按学期倒序，可展开</small></h2>
   %s
   %s
   <footer>
@@ -669,7 +669,7 @@ def build_html(data, path):
         esc(title), esc(who), esc(meta.get("semesters") or "全部学期"), esc(collected),
         demo_note,
         render_kpis(data),
-        '<h2>学期 GPA 趋势</h2>' + render_semesters(data),
+        '<h2 id="trend">学期 GPA 趋势</h2>' + render_semesters(data),
         render_plan(data),
         render_gaps(data),
         render_advice(data),

@@ -428,6 +428,15 @@ def _plan_categories(plan):
     return result
 
 
+def fmt_credit(value):
+    v = num(value)
+    if v is None:
+        return "—"
+    if 0 < v < 1:
+        return ("%.2f" % v).rstrip("0").rstrip(".")
+    return fmt(v, 1)
+
+
 def _term_label(term):
     match = re.match(r"(\d{4})-(\d{4})-(\d)", str(term or ""))
     if match:
@@ -497,7 +506,7 @@ def render_gaps(data):
     if retake:
         items = "".join(
             "<div class='item'><div class='t'>%s · %s</div><div class='d'>%s 学分 · 未通过，需重修</div></div>"
-            % (esc(name), esc(course.get("name")), fmt(course.get("credit"), 1))
+            % (esc(name), esc(course.get("name")), fmt_credit(course.get("credit")))
             for name, course in retake)
         blocks.append("<div class='list'>%s</div>" % items)
 
@@ -506,7 +515,7 @@ def render_gaps(data):
         for name, course in groups[term]:
             rows.append("""
       <tr><td>%s</td><td>%s</td><td class="num">%s</td><td>%s</td></tr>""" % (
-                esc(course.get("name")), esc(name), fmt(course.get("credit"), 1),
+                esc(course.get("name")), esc(name), fmt_credit(course.get("credit")),
                 esc(_term_label(term))))
         blocks.append("""
 <div class="card" style="padding:8px 6px;margin-bottom:12px">
@@ -539,24 +548,24 @@ def render_advice(data):
         if gap <= 0:
             for course in courses:
                 lines.append("<li><span class='chip ok'>可退</span> %s（%s 学分）— 该类学分已满足</li>"
-                             % (esc(course.get("name")), fmt(course.get("credit"), 1)))
+                             % (esc(course.get("name")), fmt_credit(course.get("credit"))))
         elif cat.get("kind") in ("必修", "实践"):
             for course in courses:
                 lines.append("<li><span class='chip bad'>必须保留</span> %s（%s 学分）— 必修缺口 %.1f 学分</li>"
-                             % (esc(course.get("name")), fmt(course.get("credit"), 1), gap))
+                             % (esc(course.get("name")), fmt_credit(course.get("credit")), gap))
         else:
             needed = gap
             for course in sorted(courses, key=lambda c: num(c.get("credit")) or 0.0):
                 credit = num(course.get("credit")) or 0.0
                 if needed > 0:
                     lines.append("<li><span class='chip warn'>建议保留</span> %s（%s 学分）</li>"
-                                 % (esc(course.get("name")), fmt(credit, 1)))
+                                 % (esc(course.get("name")), fmt_credit(credit)))
                     needed -= credit
                 else:
                     lines.append("<li><span class='chip ok'>可退</span> %s（%s 学分）— 超出缺口部分</li>"
-                                 % (esc(course.get("name")), fmt(credit, 1)))
+                                 % (esc(course.get("name")), fmt_credit(credit)))
             if needed > 0:
-                lines.append("<li><span class='chip info'>需补选</span> 还需 %.1f 学分，请从该类别其他课程中补足</li>" % needed)
+                lines.append("<li><span class='chip info'>需补选</span> 还需 %s 学分，请从该类别其他课程中补足</li>" % fmt_credit(needed))
         cards.append("""
   <div class="card" style="margin-bottom:12px">
     <div style="font-weight:600;font-size:14px;margin-bottom:8px">%s <span class="chip %s">%s</span></div>
@@ -831,7 +840,7 @@ def build_excel(data, path):
                                            value=safe_text(value) if isinstance(value, str) else value)
                     cell.border = border
                     if index == 3:
-                        cell.number_format = "0.0"
+                        cell.number_format = "0.0#"
                 row += 1
         autosize(plan_sheet)
 

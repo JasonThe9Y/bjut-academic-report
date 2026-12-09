@@ -237,6 +237,7 @@ def normalize(raw):
         "summary": summary,
         "rank": rank,
         "warnings": normalized_warnings,
+        "plan": raw.get("plan") or None,
         "semesters": semester_rows,
         "courses": courses,
         "failures": normalized_failures,
@@ -414,6 +415,161 @@ def render_failures(data):
 </div>""" % "".join(rows)
 
 
+def _plan_categories(plan):
+    """把培养方案分类展开为一层列表，子类名前加缩进。"""
+    result = []
+    for cat in plan.get("categories") or []:
+        result.append(cat)
+        for child in cat.get("children") or []:
+            item = dict(child)
+            item["name"] = "　└ " + item.get("name", "")
+            item["kind"] = cat.get("kind", "选修")
+            result.append(item)
+    return result
+
+
+def _term_label(term):
+    match = re.match(r"(\d{4})-(\d{4})-(\d)", str(term or ""))
+    if match:
+        return "%s-%s 第%s学期" % (match.group(1), match.group(2), match.group(3))
+    return str(term or "待定")
+
+
+def render_plan(data):
+    plan = data.get("plan")
+    if not plan:
+        return ""
+    rows = []
+    for cat in _plan_categories(plan):
+        required = num(cat.get("required")) or 0.0
+        earned = num(cat.get("earned")) or 0.0
+        gap = max(0.0, required - earned)
+        pct = min(100.0, earned / required * 100.0) if required else 100.0
+        if gap <= 0:
+            chip, label = "ok", "已完成"
+        elif earned > 0:
+            chip, label = "warn", "缺 %.1f" % gap
+        else:
+            chip, label = "bad", "未开始"
+        note = cat.get("note") or ""
+        rows.append("""
+      <tr><td>%s</td><td class="num">%s</td><td class="num">%s</td>
+      <td class="num">%s</td><td><span class="chip %s">%s</span>%s</td></tr>""" % (
+            esc(cat.get("name")), fmt(required, 1), fmt(earned, 1), fmt(gap, 1),
+            chip, label, ("<div class='empty' style='padding:2px 0'>%s</div>" % esc(note)) if note else ""))
+    total_required = num(plan.get("requiredTotal"))
+    total_earned = num(plan.get("earnedTotal"))
+    total_note = ""
+    if total_required and total_earned is not None:
+        total_note = " <small>总进度 %s / %s 学分（%.1f%%）</small>" % (
+            fmt(total_earned, 1), fmt(total_required, 1), total_earned / total_required * 100.0)
+    return """
+<div class="card" style="padding:8px 6px">
+  <table>
+    <thead><tr><th>课程类别</th><th class="num">要求</th><th class="num">已获</th>
+    <th class="num">缺口</th><th>状态</th></tr></thead>
+    <tbody>%s</tbody>
+  </table>
+</div>""" % "".join(rows) + (("<div class='empty'>%s</div>" % total_note) if total_note else "")
+
+
+def render_gaps(data):
+    plan = data.get("plan")
+    if not plan:
+        return ""
+    retake, groups = [], OrderedDict()
+    for cat in _plan_categories(plan):
+        required = num(cat.get("required")) or 0.0
+        earned = num(cat.get("earned")) or 0.0
+        gap = required - earned
+        if gap <= 0:
+            continue
+        for course in cat.get("courses") or []:
+            status = course.get("status")
+            if status not in ("未修", "未过", "在修"):
+                continue
+            if status == "未过":
+                retake.append((cat.get("name"), course))
+            elif status == "未修":
+                groups.setdefault(course.get("term") or "待定", []).append((cat.get("name"), course))
+
+    blocks = []
+    if retake:
+        items = "".join(
+            "<div class='item'><div class='t'>%s · %s</div><div class='d'>%s 学分 · 未通过，需重修</div></div>"
+            % (esc(name), esc(course.get("name")), fmt(course.get("credit"), 1))
+            for name, course in retake)
+        blocks.append("<div class='list'>%s</div>" % items)
+
+    for term in sorted(groups, key=term_key):
+        rows = []
+        for name, course in groups[term]:
+            rows.append("""
+      <tr><td>%s</td><td>%s</td><td class="num">%s</td><td>%s</td></tr>""" % (
+                esc(course.get("name")), esc(name), fmt(course.get("credit"), 1),
+                esc(_term_label(term))))
+        blocks.append("""
+<div class="card" style="padding:8px 6px;margin-bottom:12px">
+  <div style="padding:10px 12px 6px;font-weight:600;font-size:14px">%s</div>
+  <table><thead><tr><th>课程</th><th>类别</th><th class="num">学分</th><th>建议学期</th></tr></thead>
+  <tbody>%s</tbody></table>
+</div>""" % (esc(_term_label(term)), "".join(rows)))
+
+    if not blocks:
+        return '<div class="card empty">培养方案已全部完成</div>'
+    return "".join(blocks)
+
+
+def render_advice(data):
+    plan = data.get("plan")
+    if not plan:
+        return ""
+    next_term = plan.get("nextTerm") or ""
+    cards = []
+
+    for cat in _plan_categories(plan):
+        required = num(cat.get("required")) or 0.0
+        earned = num(cat.get("earned")) or 0.0
+        gap = required - earned
+        courses = [c for c in (cat.get("courses") or []) if c.get("term") == next_term
+                   and c.get("status") in ("未修", "未过")]
+        if not courses:
+            continue
+        lines = []
+        if gap <= 0:
+            for course in courses:
+                lines.append("<li><span class='chip ok'>可退</span> %s（%s 学分）— 该类学分已满足</li>"
+                             % (esc(course.get("name")), fmt(course.get("credit"), 1)))
+        elif cat.get("kind") in ("必修", "实践"):
+            for course in courses:
+                lines.append("<li><span class='chip bad'>必须保留</span> %s（%s 学分）— 必修缺口 %.1f 学分</li>"
+                             % (esc(course.get("name")), fmt(course.get("credit"), 1), gap))
+        else:
+            needed = gap
+            for course in sorted(courses, key=lambda c: num(c.get("credit")) or 0.0):
+                credit = num(course.get("credit")) or 0.0
+                if needed > 0:
+                    lines.append("<li><span class='chip warn'>建议保留</span> %s（%s 学分）</li>"
+                                 % (esc(course.get("name")), fmt(credit, 1)))
+                    needed -= credit
+                else:
+                    lines.append("<li><span class='chip ok'>可退</span> %s（%s 学分）— 超出缺口部分</li>"
+                                 % (esc(course.get("name")), fmt(credit, 1)))
+            if needed > 0:
+                lines.append("<li><span class='chip info'>需补选</span> 还需 %.1f 学分，请从该类别其他课程中补足</li>" % needed)
+        cards.append("""
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">%s <span class="chip %s">%s</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9">%s</ul>
+  </div>""" % (esc(cat.get("name")), "ok" if gap <= 0 else "warn",
+                "已满足" if gap <= 0 else "差 %.1f 学分" % gap, "".join(lines)))
+
+    if not cards:
+        return '<div class="card empty">下学期无需要调整的课程</div>'
+    return ("<div class='empty'>以下建议针对 %s，基于当前培养方案缺口与在修课程推算，最终以选课系统与教务老师确认为准。</div>"
+            % esc(_term_label(next_term))) + "".join(cards)
+
+
 def render_courses(data):
     grouped = data["coursesByTerm"]
     if not grouped:
@@ -479,6 +635,12 @@ def build_html(data, path):
   </header>
   %s
   %s
+  <h2>培养方案进度</h2>
+  %s
+  <h2>还差哪些课 <small>按建议修读学期</small></h2>
+  %s
+  <h2>下学期选课与退课建议</h2>
+  %s
   <h2>挂科与重修</h2>
   %s
   <h2>课程明细 <small>按学期倒序，可展开</small></h2>
@@ -493,6 +655,9 @@ def build_html(data, path):
         esc(title), esc(who), esc(meta.get("semesters") or "全部学期"), esc(collected),
         render_kpis(data),
         '<h2>学期 GPA 趋势</h2>' + render_semesters(data),
+        render_plan(data),
+        render_gaps(data),
+        render_advice(data),
         render_failures(data),
         render_courses(data),
         note,
@@ -614,6 +779,55 @@ def build_excel(data, path):
         cell.alignment = Alignment(horizontal="right")
         cell.border = border
         row += 1
+
+    # --- 培养方案与选课
+    plan = data.get("plan")
+    if plan:
+        plan_sheet = workbook.create_sheet("培养方案与选课")
+        write_title(plan_sheet, "培养方案进度与选课建议", subtitle, 5)
+        heads = ["课程类别", "要求学分", "已获学分", "缺口", "状态"]
+        for index, head in enumerate(heads, 1):
+            plan_sheet.cell(row=4, column=index, value=head)
+        style_header(plan_sheet, 4, len(heads))
+        row = 5
+        for cat in _plan_categories(plan):
+            required = num(cat.get("required")) or 0.0
+            earned = num(cat.get("earned")) or 0.0
+            gap = max(0.0, required - earned)
+            values = [cat.get("name"), required, earned, gap, "已完成" if gap <= 0 else "缺 %.1f" % gap]
+            for index, value in enumerate(values, 1):
+                cell = plan_sheet.cell(row=row, column=index,
+                                       value=safe_text(value) if isinstance(value, str) else value)
+                cell.border = border
+                if index in (2, 3, 4):
+                    cell.number_format = "0.0"
+            row += 1
+
+        row += 1
+        plan_sheet.cell(row=row, column=1, value="还差哪些课").font = Font(bold=True, size=12)
+        row += 1
+        for index, head in enumerate(["课程", "类别", "学分", "建议学期", "状态"], 1):
+            plan_sheet.cell(row=row, column=index, value=head)
+        style_header(plan_sheet, row, 5)
+        row += 1
+        for cat in _plan_categories(plan):
+            required = num(cat.get("required")) or 0.0
+            earned = num(cat.get("earned")) or 0.0
+            if required - earned <= 0:
+                continue
+            for course in cat.get("courses") or []:
+                if course.get("status") not in ("未修", "未过"):
+                    continue
+                values = [course.get("name"), cat.get("name"), num(course.get("credit")) or 0.0,
+                          _term_label(course.get("term")), course.get("status")]
+                for index, value in enumerate(values, 1):
+                    cell = plan_sheet.cell(row=row, column=index,
+                                           value=safe_text(value) if isinstance(value, str) else value)
+                    cell.border = border
+                    if index == 3:
+                        cell.number_format = "0.0"
+                row += 1
+        autosize(plan_sheet)
 
     # --- 学期汇总
     semester_sheet = workbook.create_sheet("学期汇总")

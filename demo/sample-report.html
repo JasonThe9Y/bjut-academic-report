@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北京工业大学 学业情况统计报告</title>
+<style>
+:root{
+  --bg:#f5f5f7;--card:#ffffff;--text:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;
+  --blue:#0071e3;--green:#34c759;--red:#ff3b30;--orange:#ff9f0a;--purple:#af52de;
+  --radius:18px;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 20px 64px}
+.hero{padding:8px 4px 26px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+h1{margin:8px 0 6px;font-size:34px;line-height:1.15;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.kpi .label{font-size:13px;color:var(--muted);font-weight:500}
+.kpi .value{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+.kpi .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.kpi.gpa{display:flex;align-items:center;gap:16px}
+.ring{width:104px;height:104px;flex:none}
+.ring-bg{fill:none;stroke:#ececf0;stroke-width:12}
+.ring-fg{fill:none;stroke:var(--blue);stroke-width:12;stroke-linecap:round;
+  transform:rotate(-90deg);transform-origin:70px 70px;transition:stroke-dashoffset .6s ease}
+.bar-track{height:8px;border-radius:4px;background:#ececf0;overflow:hidden;margin-top:12px}
+.bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#0a84ff,#64d2ff)}
+h2{font-size:20px;letter-spacing:-.01em;margin:34px 4px 14px}
+h2 small{font-size:13px;color:var(--muted);font-weight:400;margin-left:8px}
+.trend{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.term{text-align:center}
+.term .bar-box{height:132px;display:flex;align-items:flex-end;justify-content:center}
+.term .bar{width:44px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#64d2ff,#0071e3);min-height:4px}
+.term .t-name{font-size:12px;color:var(--muted);margin-top:8px}
+.term .t-val{font-size:15px;font-weight:600;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.02em;
+  padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #f0f0f3;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr.fail td{background:#fff5f5}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.ok{color:#1a7f37;background:#e8f8ed}
+.chip.bad{color:#c81e1e;background:#ffecec}
+.chip.warn{color:#8a5a00;background:#fff4d6}
+.chip.info{color:#004f9e;background:#e8f1ff}
+.list{display:grid;gap:12px}
+.item{border-left:3px solid var(--orange);background:#fffaf0;border-radius:12px;padding:14px 16px}
+.item .t{font-weight:600;margin-bottom:4px}
+.item .d{font-size:13px;color:#5b5b60}
+.item .a{font-size:13px;color:var(--muted);margin-top:6px}
+details{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+details summary{cursor:pointer;padding:15px 18px;font-weight:600;font-size:14.5px;list-style:none;
+  display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary .meta{font-weight:400;font-size:12.5px;color:var(--muted)}
+details .inner{padding:0 6px 8px}
+.empty{color:var(--muted);font-size:13.5px;padding:10px 2px}
+.note{font-size:12.5px;color:var(--muted);background:#f0f2f5;border-radius:12px;padding:12px 16px;margin-top:16px}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media print{
+  body{background:#fff}.wrap{max-width:none;padding:0}
+  .card,details{box-shadow:none;border:1px solid var(--line)}
+  h2{page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Academic Report</div>
+    <h1>北京工业大学 学业情况统计报告</h1>
+    <div class="sub">示例同学 · 计算机科学与技术（示例） · 2023级 · 学号 ****0000</div>
+    <div class="sub" style="margin-top:4px">统计范围：全部 · 采集时间：2026-12-09T11:30:00+08:00</div>
+  </header>
+  <div class="note" style="margin:0 4px 16px">示例数据，仅用于演示报告效果，不代表真实学生成绩。</div>
+  
+<div class="grid kpis">
+  <div class="card kpi gpa">
+    <div>
+      <div class="label">平均学分绩点</div>
+      <div class="value">2.94<span style="font-size:14px;color:var(--muted);font-weight:500"> / 4</span></div>
+      <div class="hint">系统口径 4 分制</div>
+    </div>
+    <svg class="ring" viewBox="0 0 140 140" aria-hidden="true">
+      <circle class="ring-bg" cx="70" cy="70" r="58"></circle>
+      <circle class="ring-fg" cx="70" cy="70" r="58"
+        stroke-dasharray="364.4" stroke-dashoffset="96.5"></circle>
+    </svg>
+  </div>
+  <div class="card kpi">
+    <div class="label">已获得学分</div>
+    <div class="value">124.5</div>
+    <div class="hint">应修 159.0 学分</div>
+    <div class="bar-track"><div class="bar-fill" style="width:78.3%"></div></div>
+  </div>
+  <div class="card kpi">
+    <div class="label">加权平均分</div>
+    <div class="value">79.7</div>
+    <div class="hint">共 63 门课程</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">挂科 / 重修</div>
+    <div class="value">2</div>
+    <div class="hint">门课程需要关注</div>
+  </div>
+</div>
+
+  <h2>学期 GPA 趋势</h2><div class="card"><div class="trend">
+    <div class="term">
+      <div class="bar-box"><div class="bar" style="height:118.5px"></div></div>
+      <div class="t-val">3.59</div>
+      <div class="t-name">2023-2024-1 · 23.0 学分</div>
+    </div>
+    <div class="term">
+      <div class="bar-box"><div class="bar" style="height:91.0px"></div></div>
+      <div class="t-val">2.76</div>
+      <div class="t-name">2023-2024-2 · 21.0 学分</div>
+    </div>
+    <div class="term">
+      <div class="bar-box"><div class="bar" style="height:76.7px"></div></div>
+      <div class="t-val">2.33</div>
+      <div class="t-name">2024-2025-1 · 20.0 学分</div>
+    </div>
+    <div class="term">
+      <div class="bar-box"><div class="bar" style="height:76.5px"></div></div>
+      <div class="t-val">2.32</div>
+      <div class="t-name">2024-2025-2 · 21.0 学分</div>
+    </div>
+    <div class="term">
+      <div class="bar-box"><div class="bar" style="height:94.6px"></div></div>
+      <div class="t-val">2.87</div>
+      <div class="t-name">2025-2026-1 · 17.5 学分</div>
+    </div>
+    <div class="term">
+      <div class="bar-box"><div class="bar" style="height:114.7px"></div></div>
+      <div class="t-val">3.48</div>
+      <div class="t-name">2025-2026-2 · 29.0 学分</div>
+    </div>
+    <div class="term">
+      <div class="bar-box"><div class="bar" style="height:4.0px"></div></div>
+      <div class="t-val">—</div>
+      <div class="t-name">2026-2027-1 · 9.2 学分</div>
+    </div></div></div>
+  <h2>培养方案进度</h2>
+  
+<div class="card" style="padding:8px 6px">
+  <table>
+    <thead><tr><th>课程类别</th><th class="num">要求</th><th class="num">已获</th>
+    <th class="num">缺口</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>公共基础必修课</td><td class="num">57.0</td><td class="num">54.0</td>
+      <td class="num">3.0</td><td><span class="chip warn">缺 3.0</span></td></tr>
+      <tr><td>学科基础必修课</td><td class="num">30.0</td><td class="num">26.0</td>
+      <td class="num">4.0</td><td><span class="chip warn">缺 4.0</span></td></tr>
+      <tr><td>专业选修课</td><td class="num">16.0</td><td class="num">14.0</td>
+      <td class="num">2.0</td><td><span class="chip warn">缺 2.0</span></td></tr>
+      <tr><td>专业任选课</td><td class="num">4.0</td><td class="num">6.0</td>
+      <td class="num">0.0</td><td><span class="chip ok">已完成</span></td></tr>
+      <tr><td>实践环节必修课</td><td class="num">30.0</td><td class="num">10.0</td>
+      <td class="num">20.0</td><td><span class="chip warn">缺 20.0</span></td></tr>
+      <tr><td>自主课程</td><td class="num">8.0</td><td class="num">6.0</td>
+      <td class="num">2.0</td><td><span class="chip warn">缺 2.0</span></td></tr>
+      <tr><td>通识教育选修课</td><td class="num">11.0</td><td class="num">6.0</td>
+      <td class="num">5.0</td><td><span class="chip warn">缺 5.0</span></td></tr>
+      <tr><td>　└ 经济管理选修课</td><td class="num">2.0</td><td class="num">2.0</td>
+      <td class="num">0.0</td><td><span class="chip ok">已完成</span></td></tr>
+      <tr><td>　└ 外语选修课</td><td class="num">2.0</td><td class="num">0.0</td>
+      <td class="num">2.0</td><td><span class="chip bad">未开始</span></td></tr>
+      <tr><td>　└ 通识教育任意选修</td><td class="num">3.0</td><td class="num">3.0</td>
+      <td class="num">0.0</td><td><span class="chip ok">已完成</span></td></tr>
+      <tr><td>　└ 工程伦理课</td><td class="num">1.0</td><td class="num">1.0</td>
+      <td class="num">0.0</td><td><span class="chip ok">已完成</span></td></tr>
+      <tr><td>　└ 美育课程</td><td class="num">2.0</td><td class="num">0.0</td>
+      <td class="num">2.0</td><td><span class="chip bad">未开始</span></td></tr>
+      <tr><td>　└ 四史</td><td class="num">1.0</td><td class="num">0.0</td>
+      <td class="num">1.0</td><td><span class="chip bad">未开始</span></td></tr>
+      <tr><td>校选修课(第二课堂)</td><td class="num">3.0</td><td class="num">2.5</td>
+      <td class="num">0.5</td><td><span class="chip warn">缺 0.5</span></td></tr></tbody>
+  </table>
+</div><div class='empty'> <small>总进度 124.5 / 159.0 学分（78.3%）</small></div>
+  <h2>还差哪些课 <small>按建议修读学期</small></h2>
+  <div class='list'><div class='item'><div class='t'>学科基础必修课 · 计算机组成原理</div><div class='d'>4.0 学分 · 未通过，需重修</div></div></div>
+<div class="card" style="padding:8px 6px;margin-bottom:12px">
+  <div style="padding:10px 12px 6px;font-weight:600;font-size:14px">2026-2027 第2学期</div>
+  <table><thead><tr><th>课程</th><th>类别</th><th class="num">学分</th><th>建议学期</th></tr></thead>
+  <tbody>
+      <tr><td>深度学习</td><td>专业选修课</td><td class="num">2.0</td><td>2026-2027 第2学期</td></tr>
+      <tr><td>数据挖掘</td><td>专业选修课</td><td class="num">2.0</td><td>2026-2027 第2学期</td></tr>
+      <tr><td>生产实习</td><td>实践环节必修课</td><td class="num">6.0</td><td>2026-2027 第2学期</td></tr>
+      <tr><td>毕业实习</td><td>实践环节必修课</td><td class="num">2.0</td><td>2026-2027 第2学期</td></tr>
+      <tr><td>学术写作</td><td>自主课程</td><td class="num">2.0</td><td>2026-2027 第2学期</td></tr>
+      <tr><td>高级学术英语</td><td>　└ 外语选修课</td><td class="num">2.0</td><td>2026-2027 第2学期</td></tr>
+      <tr><td>艺术鉴赏</td><td>　└ 美育课程</td><td class="num">2.0</td><td>2026-2027 第2学期</td></tr>
+      <tr><td>改革开放史</td><td>　└ 四史</td><td class="num">1.0</td><td>2026-2027 第2学期</td></tr>
+      <tr><td>形势与政策8</td><td>校选修课(第二课堂)</td><td class="num">0.25</td><td>2026-2027 第2学期</td></tr></tbody></table>
+</div>
+<div class="card" style="padding:8px 6px;margin-bottom:12px">
+  <div style="padding:10px 12px 6px;font-weight:600;font-size:14px">2027-2028 第1学期</div>
+  <table><thead><tr><th>课程</th><th>类别</th><th class="num">学分</th><th>建议学期</th></tr></thead>
+  <tbody>
+      <tr><td>毕业设计</td><td>实践环节必修课</td><td class="num">8.0</td><td>2027-2028 第1学期</td></tr>
+      <tr><td>创新创业实践</td><td>实践环节必修课</td><td class="num">4.0</td><td>2027-2028 第1学期</td></tr></tbody></table>
+</div>
+  <h2>下学期选课与退课建议</h2>
+  <div class='empty'>以下建议针对 2026-2027 第2学期，基于当前培养方案缺口与在修课程推算，最终以选课系统与教务老师确认为准。</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">专业选修课 <span class="chip warn">差 2.0 学分</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9"><li><span class='chip warn'>建议保留</span> 深度学习（2.0 学分）</li><li><span class='chip ok'>可退</span> 数据挖掘（2.0 学分）— 超出缺口部分</li></ul>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">专业任选课 <span class="chip ok">已满足</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9"><li><span class='chip ok'>可退</span> 虚拟现实技术（2.0 学分）— 该类学分已满足</li></ul>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">实践环节必修课 <span class="chip warn">差 20.0 学分</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9"><li><span class='chip bad'>必须保留</span> 生产实习（6.0 学分）— 必修缺口 20.0 学分</li><li><span class='chip bad'>必须保留</span> 毕业实习（2.0 学分）— 必修缺口 20.0 学分</li></ul>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">自主课程 <span class="chip warn">差 2.0 学分</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9"><li><span class='chip warn'>建议保留</span> 学术写作（2.0 学分）</li></ul>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">　└ 外语选修课 <span class="chip warn">差 2.0 学分</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9"><li><span class='chip warn'>建议保留</span> 高级学术英语（2.0 学分）</li></ul>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">　└ 美育课程 <span class="chip warn">差 2.0 学分</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9"><li><span class='chip warn'>建议保留</span> 艺术鉴赏（2.0 学分）</li></ul>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">　└ 四史 <span class="chip warn">差 1.0 学分</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9"><li><span class='chip warn'>建议保留</span> 改革开放史（1.0 学分）</li></ul>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-weight:600;font-size:14px;margin-bottom:8px">校选修课(第二课堂) <span class="chip warn">差 0.5 学分</span></div>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9"><li><span class='chip warn'>建议保留</span> 形势与政策8（0.25 学分）</li><li><span class='chip info'>需补选</span> 还需 0.25 学分，请从该类别其他课程中补足</li></ul>
+  </div>
+  <h2>挂科与重修</h2>
+  
+<div class="card" style="padding:8px 6px">
+  <table>
+    <thead><tr><th>学期</th><th>课程</th><th class="num">学分</th><th class="num">成绩</th>
+    <th class="num">修读次数</th><th>状态</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr class="fail"><td>2024-2025-1</td><td>概率论与数理统计</td><td class="num">3.0</td><td class="num">52</td>
+      <td class="num">2</td><td><span class="chip bad">已重修通过</span></td><td>2025-2026-1 重修 69 分</td></tr>
+      <tr class="fail"><td>2024-2025-2</td><td>计算机组成原理</td><td class="num">4.0</td><td class="num">58</td>
+      <td class="num">1</td><td><span class="chip bad">未通过</span></td><td>需重修</td></tr></tbody>
+  </table>
+</div>
+  <h2>课程明细 <small>按学期倒序，可展开</small></h2>
+  
+  <details>
+    <summary><span>2026-2027-1</span><span class="meta">5 门 · 9.2 学分 · GPA —</span></summary>
+    <div class="inner">
+      <table>
+        <thead><tr><th>课程</th><th>性质</th><th>考核</th><th class="num">学分</th>
+        <th class="num">成绩</th><th class="num">绩点</th><th>重修</th><th>状态</th></tr></thead>
+        <tbody>
+        <tr class=""><td>体育5</td><td>公共基础必修课</td><td>—</td><td class="num">1.0</td>
+        <td class="num">—</td><td class="num">—</td><td>—</td><td><span class="chip info">—</span></td></tr>
+        <tr class=""><td>大学英语4</td><td>公共基础必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">—</td><td class="num">—</td><td>—</td><td><span class="chip info">—</span></td></tr>
+        <tr class=""><td>形势与政策7</td><td>校选修课(第二课堂)</td><td>—</td><td class="num">0.2</td>
+        <td class="num">—</td><td class="num">—</td><td>—</td><td><span class="chip info">—</span></td></tr>
+        <tr class=""><td>编译原理</td><td>学科基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">—</td><td class="num">—</td><td>—</td><td><span class="chip info">—</span></td></tr>
+        <tr class=""><td>计算机系统结构</td><td>专业选修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">—</td><td class="num">—</td><td>—</td><td><span class="chip info">—</span></td></tr></tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary><span>2025-2026-2</span><span class="meta">16 门 · 29.0 学分 · GPA 3.48</span></summary>
+    <div class="inner">
+      <table>
+        <thead><tr><th>课程</th><th>性质</th><th>考核</th><th class="num">学分</th>
+        <th class="num">成绩</th><th class="num">绩点</th><th>重修</th><th>状态</th></tr></thead>
+        <tbody>
+        <tr class=""><td>人工智能导论</td><td>专业选修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">90</td><td class="num">4.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>人机交互</td><td>专业选修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">86</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>信息安全</td><td>专业选修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">79</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>创新方法</td><td>自主课程</td><td>—</td><td class="num">2.0</td>
+        <td class="num">86</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>大数据技术</td><td>专业选修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">83</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>就业指导课</td><td>自主课程</td><td>—</td><td class="num">1.0</td>
+        <td class="num">90</td><td class="num">4.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>形势与政策3</td><td>校选修课(第二课堂)</td><td>—</td><td class="num">0.2</td>
+        <td class="num">84</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>形势与政策4</td><td>校选修课(第二课堂)</td><td>—</td><td class="num">0.2</td>
+        <td class="num">87</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>形势与政策5</td><td>校选修课(第二课堂)</td><td>—</td><td class="num">0.2</td>
+        <td class="num">82</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>形势与政策6</td><td>校选修课(第二课堂)</td><td>—</td><td class="num">0.2</td>
+        <td class="num">89</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>数据可视化</td><td>专业选修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">87</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>机器学习</td><td>专业选修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">88</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>社会学概论</td><td>通识教育选修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">81</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>计算机图形学</td><td>专业任选课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">78</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>计算机组成课程设计</td><td>实践环节必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">84</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>软件工程</td><td>专业任选课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">85</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr></tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary><span>2025-2026-1</span><span class="meta">9 门 · 17.5 学分 · GPA 2.87</span></summary>
+    <div class="inner">
+      <table>
+        <thead><tr><th>课程</th><th>性质</th><th>考核</th><th class="num">学分</th>
+        <th class="num">成绩</th><th class="num">绩点</th><th>重修</th><th>状态</th></tr></thead>
+        <tbody>
+        <tr class=""><td>习近平新时代中国特色社会主义思想概论</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">87</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>学科前沿讲座</td><td>自主课程</td><td>—</td><td class="num">1.0</td>
+        <td class="num">91</td><td class="num">4.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>形势与政策1</td><td>校选修课(第二课堂)</td><td>—</td><td class="num">0.2</td>
+        <td class="num">85</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>形势与政策2</td><td>校选修课(第二课堂)</td><td>—</td><td class="num">0.2</td>
+        <td class="num">88</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>操作系统</td><td>学科基础必修课</td><td>—</td><td class="num">4.0</td>
+        <td class="num">70</td><td class="num">2.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>概率论与数理统计</td><td>学科基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">69</td><td class="num">2.00</td><td>重修</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>职业规划与就业指导</td><td>自主课程</td><td>—</td><td class="num">1.0</td>
+        <td class="num">89</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>计算机网络</td><td>学科基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">77</td><td class="num">2.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>软件工程课程设计</td><td>实践环节必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">85</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr></tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary><span>2024-2025-2</span><span class="meta">9 门 · 21.0 学分 · GPA 2.32</span></summary>
+    <div class="inner">
+      <table>
+        <thead><tr><th>课程</th><th>性质</th><th>考核</th><th class="num">学分</th>
+        <th class="num">成绩</th><th class="num">绩点</th><th>重修</th><th>状态</th></tr></thead>
+        <tbody>
+        <tr class=""><td>体育4</td><td>公共基础必修课</td><td>—</td><td class="num">1.0</td>
+        <td class="num">82</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>大学物理B-2</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">66</td><td class="num">1.50</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>大学生心理健康</td><td>校选修课(第二课堂)</td><td>—</td><td class="num">1.0</td>
+        <td class="num">86</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>工程伦理</td><td>工程伦理课</td><td>—</td><td class="num">1.0</td>
+        <td class="num">90</td><td class="num">4.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>数据库原理</td><td>学科基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">83</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>数据库课程设计</td><td>实践环节必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">87</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>毛泽东思想和中国特色社会主义理论体系概论</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">80</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>算法设计与分析</td><td>学科基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">74</td><td class="num">2.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class="fail"><td>计算机组成原理</td><td>学科基础必修课</td><td>—</td><td class="num">4.0</td>
+        <td class="num">58</td><td class="num">0.00</td><td>—</td><td><span class="chip bad">未通过</span></td></tr></tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary><span>2024-2025-1</span><span class="meta">9 门 · 20.0 学分 · GPA 2.33</span></summary>
+    <div class="inner">
+      <table>
+        <thead><tr><th>课程</th><th>性质</th><th>考核</th><th class="num">学分</th>
+        <th class="num">成绩</th><th class="num">绩点</th><th>重修</th><th>状态</th></tr></thead>
+        <tbody>
+        <tr class=""><td>体育3</td><td>公共基础必修课</td><td>—</td><td class="num">1.0</td>
+        <td class="num">79</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>大学物理B-1</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">68</td><td class="num">2.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>大学英语3</td><td>公共基础必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">78</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>数字逻辑</td><td>学科基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">67</td><td class="num">1.50</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>数据结构课程设计</td><td>实践环节必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">88</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>新生研讨课</td><td>自主课程</td><td>—</td><td class="num">1.0</td>
+        <td class="num">92</td><td class="num">4.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class="fail"><td>概率论与数理统计</td><td>学科基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">52</td><td class="num">0.00</td><td>重修</td><td><span class="chip bad">未通过</span></td></tr>
+        <tr class=""><td>经济学基础</td><td>经济管理选修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">84</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>马克思主义基本原理</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">81</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr></tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary><span>2023-2024-2</span><span class="meta">7 门 · 21.0 学分 · GPA 2.76</span></summary>
+    <div class="inner">
+      <table>
+        <thead><tr><th>课程</th><th>性质</th><th>考核</th><th class="num">学分</th>
+        <th class="num">成绩</th><th class="num">绩点</th><th>重修</th><th>状态</th></tr></thead>
+        <tbody>
+        <tr class=""><td>中国近现代史纲要</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">82</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>体育2</td><td>公共基础必修课</td><td>—</td><td class="num">1.0</td>
+        <td class="num">75</td><td class="num">2.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>大学英语2</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">80</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>数据结构</td><td>学科基础必修课</td><td>—</td><td class="num">4.0</td>
+        <td class="num">76</td><td class="num">2.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>离散数学</td><td>学科基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">71</td><td class="num">2.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>程序设计课程设计</td><td>实践环节必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">90</td><td class="num">4.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>高等数学A-2</td><td>公共基础必修课</td><td>—</td><td class="num">5.0</td>
+        <td class="num">74</td><td class="num">2.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr></tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary><span>2023-2024-1</span><span class="meta">8 门 · 23.0 学分 · GPA 3.59</span></summary>
+    <div class="inner">
+      <table>
+        <thead><tr><th>课程</th><th>性质</th><th>考核</th><th class="num">学分</th>
+        <th class="num">成绩</th><th class="num">绩点</th><th>重修</th><th>状态</th></tr></thead>
+        <tbody>
+        <tr class=""><td>体育1</td><td>公共基础必修课</td><td>—</td><td class="num">1.0</td>
+        <td class="num">77</td><td class="num">2.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>军事理论</td><td>公共基础必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">85</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>大学英语1</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">88</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>思想道德与法治</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">84</td><td class="num">3.30</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>程序设计基础</td><td>公共基础必修课</td><td>—</td><td class="num">4.0</td>
+        <td class="num">93</td><td class="num">4.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>线性代数</td><td>公共基础必修课</td><td>—</td><td class="num">3.0</td>
+        <td class="num">79</td><td class="num">3.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>计算机导论</td><td>公共基础必修课</td><td>—</td><td class="num">2.0</td>
+        <td class="num">91</td><td class="num">4.00</td><td>—</td><td><span class="chip ok">通过</span></td></tr>
+        <tr class=""><td>高等数学A-1</td><td>公共基础必修课</td><td>—</td><td class="num">5.0</td>
+        <td class="num">86</td><td class="num">3.70</td><td>—</td><td><span class="chip ok">通过</span></td></tr></tbody>
+      </table>
+    </div>
+  </details>
+  
+  <footer>
+    数据来源：北京工业大学教务系统（只读采集）；采集时间 2026-12-09T11:30:00+08:00。<br>
+    本报告由 bjut-academic-report 生成，数字以教务系统为准。
+  </footer>
+</div>
+
+</body>
+</html>

@@ -8,6 +8,10 @@
 
 适用于 Trae、Claude Code 等支持 `SKILL.md` 的 agent。
 
+## 示例报告
+
+[demo/sample-report.html](demo/sample-report.html) 是一份使用虚构数据生成的示例（示例同学 · 计算机科学与技术 2023 级），可直接打开查看报告效果；配套 `demo/sample-report.xlsx` 与 `demo/sample-data.json`。
+
 ## 一键安装（macOS / Linux）
 
 ```bash

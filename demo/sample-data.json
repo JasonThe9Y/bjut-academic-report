@@ -1,0 +1,910 @@
+{
+ "meta": {
+  "school": "北京工业大学",
+  "studentName": "示例同学",
+  "studentId": "202300000000",
+  "major": "计算机科学与技术（示例）",
+  "grade": "2023级",
+  "college": "计算机学院",
+  "className": "计算机科学与技术 2023 级（示例）",
+  "collectedAt": "2026-12-09T11:30:00+08:00",
+  "semesters": "全部",
+  "demo": true
+ },
+ "summary": {
+  "requiredCredits": 159.0,
+  "gpaScale": 4.0
+ },
+ "plan": {
+  "nextTerm": "2026-2027-2",
+  "requiredTotal": 159.0,
+  "earnedTotal": 124.5,
+  "categories": [
+   {
+    "name": "公共基础必修课",
+    "kind": "必修",
+    "required": 57.0,
+    "earned": 54.0,
+    "courses": [
+     {
+      "code": "110505",
+      "name": "体育5",
+      "credit": 1.0,
+      "status": "在修",
+      "term": "2026-2027-1"
+     },
+     {
+      "code": "110104",
+      "name": "大学英语4",
+      "credit": 2.0,
+      "status": "在修",
+      "term": "2026-2027-1"
+     }
+    ]
+   },
+   {
+    "name": "学科基础必修课",
+    "kind": "必修",
+    "required": 30.0,
+    "earned": 26.0,
+    "courses": [
+     {
+      "code": "120005",
+      "name": "计算机组成原理",
+      "credit": 4.0,
+      "status": "未过",
+      "term": "2024-2025-2",
+      "note": "需重修"
+     },
+     {
+      "code": "120010",
+      "name": "编译原理",
+      "credit": 3.0,
+      "status": "在修",
+      "term": "2026-2027-1"
+     }
+    ]
+   },
+   {
+    "name": "专业选修课",
+    "kind": "选修",
+    "required": 16.0,
+    "earned": 14.0,
+    "courses": [
+     {
+      "code": "170007",
+      "name": "计算机系统结构",
+      "credit": 3.0,
+      "status": "在修",
+      "term": "2026-2027-1"
+     },
+     {
+      "code": "170008",
+      "name": "深度学习",
+      "credit": 2.0,
+      "status": "未修",
+      "term": "2026-2027-2"
+     },
+     {
+      "code": "170009",
+      "name": "数据挖掘",
+      "credit": 2.0,
+      "status": "未修",
+      "term": "2026-2027-2"
+     }
+    ]
+   },
+   {
+    "name": "专业任选课",
+    "kind": "选修",
+    "required": 4.0,
+    "earned": 6.0,
+    "courses": [
+     {
+      "code": "180003",
+      "name": "虚拟现实技术",
+      "credit": 2.0,
+      "status": "未修",
+      "term": "2026-2027-2"
+     }
+    ]
+   },
+   {
+    "name": "实践环节必修课",
+    "kind": "必修",
+    "required": 30.0,
+    "earned": 10.0,
+    "courses": [
+     {
+      "code": "130006",
+      "name": "生产实习",
+      "credit": 6.0,
+      "status": "未修",
+      "term": "2026-2027-2"
+     },
+     {
+      "code": "130007",
+      "name": "毕业实习",
+      "credit": 2.0,
+      "status": "未修",
+      "term": "2026-2027-2"
+     },
+     {
+      "code": "130008",
+      "name": "毕业设计",
+      "credit": 8.0,
+      "status": "未修",
+      "term": "2027-2028-1"
+     },
+     {
+      "code": "130009",
+      "name": "创新创业实践",
+      "credit": 4.0,
+      "status": "未修",
+      "term": "2027-2028-1"
+     }
+    ]
+   },
+   {
+    "name": "自主课程",
+    "kind": "选修",
+    "required": 8.0,
+    "earned": 6.0,
+    "courses": [
+     {
+      "code": "140006",
+      "name": "学术写作",
+      "credit": 2.0,
+      "status": "未修",
+      "term": "2026-2027-2"
+     }
+    ]
+   },
+   {
+    "name": "通识教育选修课",
+    "kind": "选修",
+    "required": 11.0,
+    "earned": 6.0,
+    "children": [
+     {
+      "name": "经济管理选修课",
+      "required": 2.0,
+      "earned": 2.0,
+      "courses": []
+     },
+     {
+      "name": "外语选修课",
+      "required": 2.0,
+      "earned": 0.0,
+      "courses": [
+       {
+        "code": "190001",
+        "name": "高级学术英语",
+        "credit": 2.0,
+        "status": "未修",
+        "term": "2026-2027-2"
+       }
+      ]
+     },
+     {
+      "name": "通识教育任意选修",
+      "required": 3.0,
+      "earned": 3.0,
+      "courses": []
+     },
+     {
+      "name": "工程伦理课",
+      "required": 1.0,
+      "earned": 1.0,
+      "courses": []
+     },
+     {
+      "name": "美育课程",
+      "required": 2.0,
+      "earned": 0.0,
+      "courses": [
+       {
+        "code": "190002",
+        "name": "艺术鉴赏",
+        "credit": 2.0,
+        "status": "未修",
+        "term": "2026-2027-2"
+       }
+      ]
+     },
+     {
+      "name": "四史",
+      "required": 1.0,
+      "earned": 0.0,
+      "courses": [
+       {
+        "code": "190003",
+        "name": "改革开放史",
+        "credit": 1.0,
+        "status": "未修",
+        "term": "2026-2027-2"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "校选修课(第二课堂)",
+    "kind": "选修",
+    "required": 3.0,
+    "earned": 2.5,
+    "courses": [
+     {
+      "code": "160008",
+      "name": "形势与政策7",
+      "credit": 0.25,
+      "status": "在修",
+      "term": "2026-2027-1"
+     },
+     {
+      "code": "160009",
+      "name": "形势与政策8",
+      "credit": 0.25,
+      "status": "未修",
+      "term": "2026-2027-2"
+     }
+    ]
+   }
+  ]
+ },
+ "semesters": [],
+ "courses": [
+  {
+   "term": "2023-2024-1",
+   "code": "110001",
+   "name": "高等数学A-1",
+   "type": "公共基础必修课",
+   "credit": 5,
+   "score": 86,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-1",
+   "code": "110002",
+   "name": "线性代数",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 79,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-1",
+   "code": "110101",
+   "name": "大学英语1",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 88,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-1",
+   "code": "110201",
+   "name": "思想道德与法治",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 84,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-1",
+   "code": "110301",
+   "name": "计算机导论",
+   "type": "公共基础必修课",
+   "credit": 2,
+   "score": 91,
+   "gpa": 4.0,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-1",
+   "code": "110401",
+   "name": "程序设计基础",
+   "type": "公共基础必修课",
+   "credit": 4,
+   "score": 93,
+   "gpa": 4.0,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-1",
+   "code": "110501",
+   "name": "体育1",
+   "type": "公共基础必修课",
+   "credit": 1,
+   "score": 77,
+   "gpa": 2.7,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-1",
+   "code": "110601",
+   "name": "军事理论",
+   "type": "公共基础必修课",
+   "credit": 2,
+   "score": 85,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-2",
+   "code": "110003",
+   "name": "高等数学A-2",
+   "type": "公共基础必修课",
+   "credit": 5,
+   "score": 74,
+   "gpa": 2.3,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-2",
+   "code": "110102",
+   "name": "大学英语2",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 80,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-2",
+   "code": "110202",
+   "name": "中国近现代史纲要",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 82,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-2",
+   "code": "110502",
+   "name": "体育2",
+   "type": "公共基础必修课",
+   "credit": 1,
+   "score": 75,
+   "gpa": 2.7,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-2",
+   "code": "120001",
+   "name": "离散数学",
+   "type": "学科基础必修课",
+   "credit": 3,
+   "score": 71,
+   "gpa": 2.0,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-2",
+   "code": "120002",
+   "name": "数据结构",
+   "type": "学科基础必修课",
+   "credit": 4,
+   "score": 76,
+   "gpa": 2.7,
+   "retake": false
+  },
+  {
+   "term": "2023-2024-2",
+   "code": "130001",
+   "name": "程序设计课程设计",
+   "type": "实践环节必修课",
+   "credit": 2,
+   "score": 90,
+   "gpa": 4.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "110004",
+   "name": "大学物理B-1",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 68,
+   "gpa": 2.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "110103",
+   "name": "大学英语3",
+   "type": "公共基础必修课",
+   "credit": 2,
+   "score": 78,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "110203",
+   "name": "马克思主义基本原理",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 81,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "110503",
+   "name": "体育3",
+   "type": "公共基础必修课",
+   "credit": 1,
+   "score": 79,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "120003",
+   "name": "数字逻辑",
+   "type": "学科基础必修课",
+   "credit": 3,
+   "score": 67,
+   "gpa": 1.5,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "120004",
+   "name": "概率论与数理统计",
+   "type": "学科基础必修课",
+   "credit": 3,
+   "score": 52,
+   "gpa": 0.0,
+   "retake": true
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "130002",
+   "name": "数据结构课程设计",
+   "type": "实践环节必修课",
+   "credit": 2,
+   "score": 88,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "140001",
+   "name": "新生研讨课",
+   "type": "自主课程",
+   "credit": 1,
+   "score": 92,
+   "gpa": 4.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-1",
+   "code": "150001",
+   "name": "经济学基础",
+   "type": "经济管理选修课",
+   "credit": 2,
+   "score": 84,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "110005",
+   "name": "大学物理B-2",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 66,
+   "gpa": 1.5,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "110204",
+   "name": "毛泽东思想和中国特色社会主义理论体系概论",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 80,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "110504",
+   "name": "体育4",
+   "type": "公共基础必修课",
+   "credit": 1,
+   "score": 82,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "120005",
+   "name": "计算机组成原理",
+   "type": "学科基础必修课",
+   "credit": 4,
+   "score": 58,
+   "gpa": 0.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "120006",
+   "name": "数据库原理",
+   "type": "学科基础必修课",
+   "credit": 3,
+   "score": 83,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "120007",
+   "name": "算法设计与分析",
+   "type": "学科基础必修课",
+   "credit": 3,
+   "score": 74,
+   "gpa": 2.3,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "130003",
+   "name": "数据库课程设计",
+   "type": "实践环节必修课",
+   "credit": 2,
+   "score": 87,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "150002",
+   "name": "工程伦理",
+   "type": "工程伦理课",
+   "credit": 1,
+   "score": 90,
+   "gpa": 4.0,
+   "retake": false
+  },
+  {
+   "term": "2024-2025-2",
+   "code": "160001",
+   "name": "大学生心理健康",
+   "type": "校选修课(第二课堂)",
+   "credit": 1,
+   "score": 86,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "120004",
+   "name": "概率论与数理统计",
+   "type": "学科基础必修课",
+   "credit": 3,
+   "score": 69,
+   "gpa": 2.0,
+   "retake": true
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "120008",
+   "name": "操作系统",
+   "type": "学科基础必修课",
+   "credit": 4,
+   "score": 70,
+   "gpa": 2.0,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "120009",
+   "name": "计算机网络",
+   "type": "学科基础必修课",
+   "credit": 3,
+   "score": 77,
+   "gpa": 2.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "110205",
+   "name": "习近平新时代中国特色社会主义思想概论",
+   "type": "公共基础必修课",
+   "credit": 3,
+   "score": 87,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "130004",
+   "name": "软件工程课程设计",
+   "type": "实践环节必修课",
+   "credit": 2,
+   "score": 85,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "140002",
+   "name": "职业规划与就业指导",
+   "type": "自主课程",
+   "credit": 1,
+   "score": 89,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "140003",
+   "name": "学科前沿讲座",
+   "type": "自主课程",
+   "credit": 1,
+   "score": 91,
+   "gpa": 4.0,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "160002",
+   "name": "形势与政策1",
+   "type": "校选修课(第二课堂)",
+   "credit": 0.25,
+   "score": 85,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-1",
+   "code": "160003",
+   "name": "形势与政策2",
+   "type": "校选修课(第二课堂)",
+   "credit": 0.25,
+   "score": 88,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "150003",
+   "name": "社会学概论",
+   "type": "通识教育选修课",
+   "credit": 3,
+   "score": 81,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "140004",
+   "name": "创新方法",
+   "type": "自主课程",
+   "credit": 2,
+   "score": 86,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "140005",
+   "name": "就业指导课",
+   "type": "自主课程",
+   "credit": 1,
+   "score": 90,
+   "gpa": 4.0,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "160004",
+   "name": "形势与政策3",
+   "type": "校选修课(第二课堂)",
+   "credit": 0.25,
+   "score": 84,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "160005",
+   "name": "形势与政策4",
+   "type": "校选修课(第二课堂)",
+   "credit": 0.25,
+   "score": 87,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "160006",
+   "name": "形势与政策5",
+   "type": "校选修课(第二课堂)",
+   "credit": 0.25,
+   "score": 82,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "160007",
+   "name": "形势与政策6",
+   "type": "校选修课(第二课堂)",
+   "credit": 0.25,
+   "score": 89,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "130005",
+   "name": "计算机组成课程设计",
+   "type": "实践环节必修课",
+   "credit": 2,
+   "score": 84,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "170001",
+   "name": "人工智能导论",
+   "type": "专业选修课",
+   "credit": 2,
+   "score": 90,
+   "gpa": 4.0,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "170002",
+   "name": "机器学习",
+   "type": "专业选修课",
+   "credit": 3,
+   "score": 88,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "170003",
+   "name": "大数据技术",
+   "type": "专业选修课",
+   "credit": 2,
+   "score": 83,
+   "gpa": 3.3,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "170004",
+   "name": "信息安全",
+   "type": "专业选修课",
+   "credit": 2,
+   "score": 79,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "170005",
+   "name": "人机交互",
+   "type": "专业选修课",
+   "credit": 3,
+   "score": 86,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "170006",
+   "name": "数据可视化",
+   "type": "专业选修课",
+   "credit": 2,
+   "score": 87,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "180001",
+   "name": "软件工程",
+   "type": "专业任选课",
+   "credit": 3,
+   "score": 85,
+   "gpa": 3.7,
+   "retake": false
+  },
+  {
+   "term": "2025-2026-2",
+   "code": "180002",
+   "name": "计算机图形学",
+   "type": "专业任选课",
+   "credit": 3,
+   "score": 78,
+   "gpa": 3.0,
+   "retake": false
+  },
+  {
+   "term": "2026-2027-1",
+   "code": "120010",
+   "name": "编译原理",
+   "type": "学科基础必修课",
+   "credit": 3,
+   "score": null,
+   "gpa": null,
+   "retake": false
+  },
+  {
+   "term": "2026-2027-1",
+   "code": "170007",
+   "name": "计算机系统结构",
+   "type": "专业选修课",
+   "credit": 3,
+   "score": null,
+   "gpa": null,
+   "retake": false
+  },
+  {
+   "term": "2026-2027-1",
+   "code": "110505",
+   "name": "体育5",
+   "type": "公共基础必修课",
+   "credit": 1,
+   "score": null,
+   "gpa": null,
+   "retake": false
+  },
+  {
+   "term": "2026-2027-1",
+   "code": "110104",
+   "name": "大学英语4",
+   "type": "公共基础必修课",
+   "credit": 2,
+   "score": null,
+   "gpa": null,
+   "retake": false
+  },
+  {
+   "term": "2026-2027-1",
+   "code": "160008",
+   "name": "形势与政策7",
+   "type": "校选修课(第二课堂)",
+   "credit": 0.25,
+   "score": null,
+   "gpa": null,
+   "retake": false
+  }
+ ],
+ "failures": [
+  {
+   "term": "2024-2025-1",
+   "name": "概率论与数理统计",
+   "credit": 3.0,
+   "score": 52,
+   "status": "已重修通过",
+   "attempts": 2,
+   "note": "2025-2026-1 重修 69 分"
+  },
+  {
+   "term": "2024-2025-2",
+   "name": "计算机组成原理",
+   "credit": 4.0,
+   "score": 58,
+   "status": "未通过",
+   "attempts": 1,
+   "note": "需重修"
+  }
+ ],
+ "warnings": [],
+ "rank": {}
+}

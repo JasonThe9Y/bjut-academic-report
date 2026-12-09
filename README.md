@@ -10,7 +10,9 @@
 
 ## 示例报告
 
-[demo/sample-report.html](demo/sample-report.html) 是一份使用虚构数据生成的示例（示例同学 · 计算机科学与技术 2023 级），可直接打开查看报告效果；配套 `demo/sample-report.xlsx` 与 `demo/sample-data.json`。
+在线预览：https://jasonthe9y.github.io/bjut-academic-report/
+
+[docs/index.html](docs/index.html) 是一份使用虚构数据生成的示例（示例同学 · 计算机科学与技术 2023 级），可直接打开查看报告效果；配套 `docs/sample-report.xlsx` 与 `docs/sample-data.json`。
 
 ## 一键安装（macOS / Linux）
 

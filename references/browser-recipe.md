@@ -94,22 +94,6 @@ async function collectAllPages() {
 }
 ```
 
-## 排名 / 预警页面读取
-
-```js
-const rankText = await evalText(`(()=>{
-  const t = (document.body.innerText || '').replace(/\\s+/g, ' ');
-  const m = t.match(/(专业|班级)[^\\d]{0,6}排名[:：]?\\s*(\\d+)\\s*\\/\\s*(\\d+)/);
-  return JSON.stringify({
-    raw: t.slice(0, 1500),
-    majorRank: m && m[1] === '专业' ? Number(m[2]) : null,
-    majorTotal: m && m[1] === '专业' ? Number(m[3]) : null
-  });
-})()`);
-```
-
-预警页同理：优先读表格行（`级别 | 学期 | 原因 | 处理要求`），无表格时对正文做关键词截取（预警/警示/不及格/学分），保留原文片段供人工复核。
-
 ## 校验
 
 ```js
@@ -126,5 +110,4 @@ const check = await evalText(`(()=>{
 
 - 页面提示框会遮挡点击：先按 `Escape` 关闭再操作。
 - 点击行/单元格报 hit test 失败时，改用表格容器 selector 做局部 snapshot 后点 `cell`。
-- 成绩表可能有「成绩排名」列，那不是专业排名，不要混用。
 - 全程只读：任何「报名」「申请」「确认」按钮一律不点。

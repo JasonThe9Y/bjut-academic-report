@@ -318,7 +318,6 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 def render_kpis(data):
     summary = data["summary"]
-    rank = data["rank"]
     gpa = summary.get("gpa")
     scale = summary.get("gpaScale") or 4.0
     pct = max(0.0, min(1.0, (gpa or 0) / scale)) if gpa is not None else 0.0
@@ -332,18 +331,6 @@ def render_kpis(data):
         credit_pct = max(0.0, min(1.0, earned / required))
 
     fail_count = len(data["failures"])
-    warning_count = len(data["warnings"])
-    rank_text = "—"
-    rank_hint = "系统未提供排名"
-    if rank.get("majorRank") is not None:
-        total = rank.get("majorTotal")
-        rank_text = "%d%s" % (int(rank["majorRank"]), (" / %d" % int(total)) if total else "")
-        if total:
-            rank_hint = "专业前 %.1f%%" % (100.0 * rank["majorRank"] / total)
-    elif rank.get("classRank") is not None:
-        total = rank.get("classTotal")
-        rank_text = "%d%s" % (int(rank["classRank"]), (" / %d" % int(total)) if total else "")
-        rank_hint = "班级排名"
 
     return """
 <div class="grid kpis">
@@ -371,19 +358,9 @@ def render_kpis(data):
     <div class="hint">共 %d 门课程</div>
   </div>
   <div class="card kpi">
-    <div class="label">专业排名</div>
-    <div class="value">%s</div>
-    <div class="hint">%s</div>
-  </div>
-  <div class="card kpi">
     <div class="label">挂科 / 重修</div>
     <div class="value">%d</div>
     <div class="hint">门课程需要关注</div>
-  </div>
-  <div class="card kpi">
-    <div class="label">学业预警</div>
-    <div class="value">%d</div>
-    <div class="hint">%s</div>
   </div>
 </div>
 """ % (
@@ -392,9 +369,7 @@ def render_kpis(data):
         fmt(earned, 1), ("应修 %s 学分" % fmt(required, 1)) if required else "应修学分未获取",
         credit_pct * 100,
         fmt(summary.get("avgScore"), 1), summary.get("totalCourses") or 0,
-        rank_text, esc(rank_hint),
         fail_count,
-        warning_count, "无预警记录" if warning_count == 0 else "存在预警，详见下文",
     )
 
 
@@ -437,41 +412,6 @@ def render_failures(data):
     <tbody>%s</tbody>
   </table>
 </div>""" % "".join(rows)
-
-
-def render_rank_and_warnings(data):
-    rank = data["rank"]
-    rows = []
-    if rank.get("majorRank") is not None:
-        rows.append(("专业排名", "%s / %s" % (fmt(rank["majorRank"], 0), fmt(rank.get("majorTotal"), 0))))
-    if rank.get("classRank") is not None:
-        rows.append(("班级排名", "%s / %s" % (fmt(rank["classRank"], 0), fmt(rank.get("classTotal"), 0))))
-    if rank.get("percentile") is not None:
-        rows.append(("排名比例", "前 %s%%" % fmt(rank["percentile"], 1)))
-    if not rows:
-        rank_html = '<div class="empty">系统未提供排名信息</div>'
-    else:
-        rank_html = "<table><tbody>%s</tbody></table>" % "".join(
-            '<tr><th style="width:34%%">%s</th><td>%s</td></tr>' % (esc(k), esc(v)) for k, v in rows)
-
-    warnings = data["warnings"]
-    if not warnings:
-        warning_html = '<div class="empty">无学业预警记录</div>'
-    else:
-        warning_html = '<div class="list">%s</div>' % "".join(
-            """
-      <div class="item"><div class="t">%s%s</div><div class="d">%s</div>%s</div>""" % (
-                esc(item["level"]),
-                (" · " + esc(item["term"])) if item["term"] else "",
-                esc(item["reason"]),
-                ('<div class="a">处理要求：%s</div>' % esc(item["action"])) if item["action"] else "")
-            for item in warnings)
-
-    return """
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-  <div class="card"><h3 style="margin:0 0 10px;font-size:15px">排名</h3>%s</div>
-  <div class="card"><h3 style="margin:0 0 12px;font-size:15px">学业预警</h3>%s</div>
-</div>""" % (rank_html, warning_html)
 
 
 def render_courses(data):
@@ -541,8 +481,6 @@ def build_html(data, path):
   %s
   <h2>挂科与重修</h2>
   %s
-  <h2>排名与学业预警</h2>
-  %s
   <h2>课程明细 <small>按学期倒序，可展开</small></h2>
   %s
   %s
@@ -556,7 +494,6 @@ def build_html(data, path):
         render_kpis(data),
         '<h2>学期 GPA 趋势</h2>' + render_semesters(data),
         render_failures(data),
-        render_rank_and_warnings(data),
         render_courses(data),
         note,
         esc(collected),
@@ -668,7 +605,6 @@ def build_excel(data, path):
         ("应修学分", summary.get("requiredCredits"), "0.0"),
         ("课程门数", summary.get("totalCourses"), "0"),
         ("挂科/重修门数", fail_count, "0"),
-        ("学业预警条数", len(data["warnings"]), "0"),
     ]
     row = 7
     for label, value, number_format in kpis:
@@ -678,17 +614,6 @@ def build_excel(data, path):
         cell.alignment = Alignment(horizontal="right")
         cell.border = border
         row += 1
-
-    rank = data["rank"]
-    rank_rows = []
-    if rank.get("majorRank") is not None:
-        rank_rows.append("专业排名 %s/%s" % (fmt(rank["majorRank"], 0), fmt(rank.get("majorTotal"), 0)))
-    if rank.get("classRank") is not None:
-        rank_rows.append("班级排名 %s/%s" % (fmt(rank["classRank"], 0), fmt(rank.get("classTotal"), 0)))
-    overview.cell(row=17, column=1, value="排名").border = border
-    rank_cell = overview.cell(row=17, column=2, value="；".join(rank_rows) or "系统未提供")
-    rank_cell.border = border
-    overview.merge_cells(start_row=17, start_column=2, end_row=17, end_column=4)
 
     # --- 学期汇总
     semester_sheet = workbook.create_sheet("学期汇总")
@@ -789,38 +714,6 @@ def build_excel(data, path):
     if not data["failures"]:
         fail_sheet.cell(row=5, column=1, value="无挂科与重修记录").font = sub_font
     autosize(fail_sheet)
-
-    # --- 排名与预警
-    rank_sheet = workbook.create_sheet("排名与预警")
-    write_title(rank_sheet, "排名与学业预警", subtitle, 4)
-    rank_sheet["A4"] = "排名"
-    rank_sheet["A4"].font = Font(bold=True, size=12)
-    row = 5
-    if rank_rows:
-        for text in rank_rows:
-            rank_sheet.cell(row=row, column=1, value=text).border = border
-            rank_sheet.merge_cells(start_row=row, start_column=1, end_row=row, end_column=3)
-            row += 1
-    else:
-        rank_sheet.cell(row=row, column=1, value="系统未提供排名信息").font = sub_font
-        row += 1
-
-    row += 1
-    rank_sheet.cell(row=row, column=1, value="学业预警").font = Font(bold=True, size=12)
-    row += 1
-    for index, head in enumerate(["级别", "学期", "原因", "处理要求"], 1):
-        rank_sheet.cell(row=row, column=index, value=head)
-    style_header(rank_sheet, row, 4)
-    row += 1
-    if data["warnings"]:
-        for item in data["warnings"]:
-            for index, value in enumerate([item["level"], item["term"], item["reason"], item["action"]], 1):
-                cell = rank_sheet.cell(row=row, column=index, value=safe_text(value))
-                cell.border = border
-            row += 1
-    else:
-        rank_sheet.cell(row=row, column=1, value="无学业预警记录").font = sub_font
-    autosize(rank_sheet)
 
     workbook.save(path)
     return path
